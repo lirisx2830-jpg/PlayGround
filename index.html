@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pokémon Plakoro Arena</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="homeBtn" aria-label="Volver al inicio">
+        <span class="brand-ball"><span></span></span>
+        <span><strong>PLAKORO</strong><small>ARENA</small></span>
+      </button>
+      <div class="phase-pill" id="phasePill"><span></span> SELECCIÓN</div>
+      <button class="icon-btn" id="rulesBtn" aria-label="Abrir instrucciones">?</button>
+    </header>
+
+    <section id="setupScreen" class="screen active">
+      <div class="setup-heading">
+        <div>
+          <p class="eyebrow">DUEL DE ENTRENADORES</p>
+          <h1>Elige a tus Pokémon</h1>
+        </div>
+        <div class="selection-count"><strong id="selectionCount">0</strong><span>/10</span></div>
+      </div>
+
+      <div class="setup-grid">
+        <aside class="trainer-card player-card">
+          <div class="trainer-head">
+            <div class="trainer-avatar red"><span>J1</span></div>
+            <div><small>ENTRENADOR 1</small><h2>Jugador Rojo</h2></div>
+          </div>
+          <div class="mini-picks" id="p1Picks"></div>
+        </aside>
+
+        <section class="roster-panel">
+          <div class="roster-tools">
+            <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Buscar Pokémon" /></label>
+            <div class="type-filter" id="typeFilter"></div>
+          </div>
+          <div class="pokemon-grid" id="pokemonGrid"></div>
+        </section>
+
+        <aside class="trainer-card opponent-card">
+          <div class="trainer-head">
+            <div class="trainer-avatar blue"><span>J2</span></div>
+            <div><small>ENTRENADOR 2</small><h2>Jugador Azul</h2></div>
+          </div>
+          <div class="mini-picks" id="p2Picks"></div>
+        </aside>
+      </div>
+
+      <footer class="setup-footer">
+        <div class="turn-select">
+          <span>QUIÉN EMPIEZA</span>
+          <button class="mini-trainer active" data-first="1">J1</button>
+          <button class="mini-trainer" data-first="2">J2</button>
+        </div>
+        <button class="primary-btn" id="startBtn" disabled>Elegir 1 Pokémon más</button>
+      </footer>
+    </section>
+
+    <section id="battleScreen" class="screen">
+      <div class="battle-stage">
+        <div class="fighter opponent" id="fighter2">
+          <div class="fighter-top">
+            <div><small id="p2Label">JUGADOR AZUL</small><h2 id="p2Name">Eevee</h2></div>
+            <div class="hp-block"><span id="p2HpText">100 / 100</span><div class="hp-track"><div id="p2Hp" class="hp-fill"></div></div></div>
+          </div>
+          <div class="pokemon-art" id="p2Art"></div>
+          <div class="energy-row" id="p2Energy"></div>
+        </div>
+
+        <div class="battle-center">
+          <div class="turn-card"><small>TURNO</small><strong id="turnNumber">1</strong></div>
+          <div class="versus"><span></span><b>VS</b><span></span></div>
+          <div class="log-card" id="battleLog">Selecciona un dado para atacar</div>
+        </div>
+
+        <div class="fighter player" id="fighter1">
+          <div class="pokemon-art" id="p1Art"></div>
+          <div class="fighter-bottom">
+            <div><small id="p1Label">JUGADOR ROJO</small><h2 id="p1Name">Pikachu</h2></div>
+            <div class="hp-block"><span id="p1HpText">100 / 100</span><div class="hp-track"><div id="p1Hp" class="hp-fill"></div></div></div>
+          </div>
+          <div class="energy-row" id="p1Energy"></div>
+        </div>
+      </div>
+
+      <aside class="moves-panel">
+        <div class="moves-title"><div><small>PRÓXIMO ATAQUE</small><h3 id="activePokemonName">Pikachu</h3></div><button id="swapBtn">Cambiar</button></div>
+        <div class="dice-zone">
+          <div class="dice" id="dice1"><span class="dice-face">⚡</span></div>
+          <div class="dice" id="dice2"><span class="dice-face">●</span></div>
+          <div class="dice" id="dice3"><span class="dice-face">✦</span></div>
+        </div>
+        <button class="roll-btn" id="rollBtn"><span>↻</span> Lanzar dados</button>
+        <div class="moves-list" id="movesList"></div>
+      </aside>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="rulesModal" aria-hidden="true">
+    <div class="modal">
+      <button class="modal-close" id="closeRules">×</button>
+      <p class="eyebrow">GUÍA RÁPIDA</p>
+      <h2>Cómo jugar</h2>
+      <ol>
+        <li>Selecciona hasta 10 Pokémon para cada entrenador.</li>
+        <li>En tu turno, lanza tres dados de energía.</li>
+        <li>Elige un movimiento cuyos símbolos puedas cubrir con la energía acumulada.</li>
+        <li>Reduce los 100 HP rivales a cero para ganar.</li>
+      </ol>
+      <p class="rules-note">Los símbolos se pueden combinar libremente. La ventaja elemental suma 5 puntos de daño.</p>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
